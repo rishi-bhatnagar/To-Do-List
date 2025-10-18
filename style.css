@@ -1,0 +1,184 @@
+/* Animated Gradient Background */
+body {
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  transition: background 0.4s, color 0.4s;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating Mobile Card Style */
+.app-card {
+  width: 90%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  padding: 25px 30px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+/* Input Section */
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  animation: slideDown 0.6s ease;
+}
+
+#task-input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+#add-btn {
+  padding: 10px 15px;
+  background: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+#add-btn:hover {
+  background: #005f8a;
+  transform: scale(1.05);
+}
+
+/* Task List */
+#task-list {
+  list-style: none;
+  text-align: left;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Scrollbar style */
+#task-list::-webkit-scrollbar {
+  width: 6px;
+}
+#task-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.4);
+  border-radius: 5px;
+}
+
+/* Task Styling */
+.task {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.4s ease;
+  transition: transform 0.2s, opacity 0.3s;
+  color: #fff;
+}
+
+.task:hover {
+  transform: scale(1.03);
+}
+
+.task span {
+  flex: 1;
+  word-wrap: break-word;
+}
+
+.task button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: 8px;
+  font-size: 18px;
+  transition: transform 0.2s;
+  color: #fff;
+}
+
+.task button:hover {
+  transform: rotate(15deg);
+}
+
+/* Dark Mode */
+.dark-mode {
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  color: #eee;
+}
+
+.dark-mode .app-card {
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 25px rgba(255,255,255,0.1);
+}
+
+.dark-mode #add-btn {
+  background: #025b6c;
+}
+.dark-mode #add-btn:hover {
+  background: #0096c7;
+}
+
+#theme-toggle {
+  margin-top: 15px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+#theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-15px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(15px); }
+}
